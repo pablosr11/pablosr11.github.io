@@ -4,358 +4,137 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Vamos</title>
-<meta name="description" content="A wall of wholesome, keep-going memes — the good ones, kept." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta name="description" content="A wall of keep-going memes." />
 <style>
-  /* layout: pinterest-style CSS-column mural, no JS needed */
-  :root {
-    --bg: #1d1c1a;
-    --surface: #27251f;
-    --ink: #f3efe6;
-    --muted: #a39d8e;
-    --accent: #5fb98c;
-    --border: #3a372f;
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f3efe6;
-      --surface: #ffffff;
-      --ink: #231f17;
-      --muted: #6b6456;
-      --accent: #2f8f61;
-      --border: #e1dbc9;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #1d1c1a;
-    --surface: #27251f;
-    --ink: #f3efe6;
-    --muted: #a39d8e;
-    --accent: #5fb98c;
-    --border: #3a372f;
-    color-scheme: dark;
-  }
-  :root[data-theme="light"] {
-    --bg: #f3efe6;
-    --surface: #ffffff;
-    --ink: #231f17;
-    --muted: #6b6456;
-    --accent: #2f8f61;
-    --border: #e1dbc9;
-    color-scheme: light;
-  }
-
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Work Sans", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  header {
-    padding: 3rem 1.25rem 1.5rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  header h1 {
-    font-family: "Archivo", system-ui, sans-serif;
-    font-weight: 900;
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    letter-spacing: -0.02em;
-    margin: 0 0 0.5rem;
-    text-wrap: balance;
-    color: var(--accent);
-  }
-  header p {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 38rem;
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  main {
-    padding: 0 1.25rem 2rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
+  html, body { margin: 0; padding: 0; background: #000; }
 
   .mural {
-    column-count: 1;
-    column-gap: 1rem;
+    column-count: 2;
+    column-gap: 0;
   }
-  @media (min-width: 540px) {
-    .mural { column-count: 2; }
-  }
-  @media (min-width: 900px) {
+  @media (min-width: 700px) {
     .mural { column-count: 3; }
   }
-  @media (min-width: 1250px) {
+  @media (min-width: 1100px) {
     .mural { column-count: 4; }
   }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    margin: 0 0 1rem;
-    break-inside: avoid;
-    display: inline-block;
-    width: 100%;
+  @media (min-width: 1500px) {
+    .mural { column-count: 5; }
   }
-  .card img {
+
+  .mural img {
     display: block;
     width: 100%;
     height: auto;
+    margin: 0;
   }
-  .card figcaption {
-    padding: 0.7rem 0.9rem 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-  .card-title {
-    font-weight: 600;
-    font-size: 0.95rem;
-    line-height: 1.3;
-  }
-  .card-source {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  footer {
-    max-width: 900px;
-    margin: 1rem auto 3rem;
-    padding: 1.5rem 1.25rem 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-  <header>
-    <h1>Vamos</h1>
-    <p>29 keep-going memes, kept because they're genuinely good — pulled from the wholesome and motivational corners of the fediverse (Lemmy's <code>wholesomememes</code>, <code>lemmybewholesome</code> and <code>motivationalmemes</code> communities). A personal mood board, not an endorsement of any source.</p>
-  </header>
-  <main>
-    <div class="mural">
-      <figure class="card">
-        <img src="images/01-brave-pup.jpeg" alt="Brave pup" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Brave pup</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/02-quitting-is-for-winners.jpeg" alt="Quitting is for winners" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Quitting is for winners</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/03-you-are-worthy.jpeg" alt="You are worthy" loading="lazy" />
-        <figcaption>
-          <span class="card-title">You are worthy</span>
-          <span class="card-source">lemmy.world · lemmybewholesome</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/04-from-little-things-big-things-grow.jpeg" alt="From little things, big things grow" loading="lazy" />
-        <figcaption>
-          <span class="card-title">From little things, big things grow</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/06-it-is-darkness.jpeg" alt="It is darkness" loading="lazy" />
-        <figcaption>
-          <span class="card-title">It is darkness</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/07-my-new-life-goal.jpeg" alt="My new life goal" loading="lazy" />
-        <figcaption>
-          <span class="card-title">My new life goal</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/08-just-not-finished.jpeg" alt="just not finished..." loading="lazy" />
-        <figcaption>
-          <span class="card-title">just not finished...</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/09-puzzling-but-possibly-inspiring.jpeg" alt="Puzzling, but possibly inspiring?" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Puzzling, but possibly inspiring?</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/10-be-brave.jpeg" alt="Be Brave" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Be Brave</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/11-you-are-stronger.jpeg" alt="You are Stronger" loading="lazy" />
-        <figcaption>
-          <span class="card-title">You are Stronger</span>
-          <span class="card-source">lemmy.ml · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/12-healthy-reminder.jpeg" alt="Healthy reminder" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Healthy reminder</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/13-right-track.jpeg" alt="Right track" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Right track</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/14-it-s-a-marathon.jpeg" alt="It’s a marathon" loading="lazy" />
-        <figcaption>
-          <span class="card-title">It’s a marathon</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/15-smooth-sea.jpeg" alt="Smooth sea" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Smooth sea</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/16-doubt.webp" alt="Doubt" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Doubt</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/17-push-yourself.jpeg" alt="Push yourself" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Push yourself</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/18-how-to-be-successful.jpeg" alt="“How to be successful”" loading="lazy" />
-        <figcaption>
-          <span class="card-title">“How to be successful”</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/19-starting-from-experience.jpeg" alt="Starting from experience" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Starting from experience</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/20-believe-in-yourself.png" alt="Believe in yourself" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Believe in yourself</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/21-keep-watering-yourself.jpeg" alt="Keep watering yourself" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Keep watering yourself</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/22-try-one-more-time.jpeg" alt="Try one more time" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Try one more time</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/23-harbor.png" alt="Harbor" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Harbor</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/24-positivity.jpeg" alt="Positivity" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Positivity</span>
-          <span class="card-source">reddthat.com · motivationalmemes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/25-motivation-to-start.jpeg" alt="Motivation to start" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Motivation to start</span>
-          <span class="card-source">lemmy.world · lemmybewholesome</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/26-you-got-through-monday-well-done.jpg" alt="You got through Monday well done!" loading="lazy" />
-        <figcaption>
-          <span class="card-title">You got through Monday well done!</span>
-          <span class="card-source">lemmy.world · lemmybewholesome</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/27-for-your-mental-health.jpeg" alt="For your mental health" loading="lazy" />
-        <figcaption>
-          <span class="card-title">For your mental health</span>
-          <span class="card-source">lemmy.world · lemmybewholesome</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/28-never-give-up-never-surrender.jpeg" alt="Never give up, never surrender!" loading="lazy" />
-        <figcaption>
-          <span class="card-title">Never give up, never surrender!</span>
-          <span class="card-source">lemmy.world · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/29-i-know-it-seems-like-it-will-last-foreve.jpeg" alt="I know it seems like it will last forever, but these feelings can pass if you give yourself some time." loading="lazy" />
-        <figcaption>
-          <span class="card-title">I know it seems like it will last forever, but these feelings can pass if you give yourself some time.</span>
-          <span class="card-source">lemmy.world · wholesomememes</span>
-        </figcaption>
-      </figure>
-      <figure class="card">
-        <img src="images/30-empathy-is-not-weakness.jpeg" alt="Empathy is not weakness." loading="lazy" />
-        <figcaption>
-          <span class="card-title">Empathy is not weakness.</span>
-          <span class="card-source">lemmy.world · wholesomememes</span>
-        </figcaption>
-      </figure>
-    </div>
-  </main>
-  <footer>
-    Sourced from public Lemmy communities (reddthat.com, lemmy.ml, lemmy.world) via their open API. Credit stays with each original poster — this is a private collection for personal motivation, not a republish for anyone else's use.
-  </footer>
+  <div class="mural">
+    <img src="images/26.webp" alt="" loading="lazy" />
+    <img src="images/44.webp" alt="" loading="lazy" />
+    <img src="images/48.webp" alt="" loading="lazy" />
+    <img src="images/10-be-brave.jpeg" alt="" loading="lazy" />
+    <img src="images/39.webp" alt="" loading="lazy" />
+    <img src="images/29.webp" alt="" loading="lazy" />
+    <img src="images/02-quitting-is-for-winners.jpeg" alt="" loading="lazy" />
+    <img src="images/41.webp" alt="" loading="lazy" />
+    <img src="images/13-right-track.jpeg" alt="" loading="lazy" />
+    <img src="images/46.webp" alt="" loading="lazy" />
+    <img src="images/35-don-t-let-what-you-can-t-do-stop-you-fro.png" alt="" loading="lazy" />
+    <img src="images/10.jpeg" alt="" loading="lazy" />
+    <img src="images/28.webp" alt="" loading="lazy" />
+    <img src="images/22-try-one-more-time.jpeg" alt="" loading="lazy" />
+    <img src="images/34-simple-tricks-to-keep-yourself-motivated.jpg" alt="" loading="lazy" />
+    <img src="images/24-positivity.jpeg" alt="" loading="lazy" />
+    <img src="images/30.webp" alt="" loading="lazy" />
+    <img src="images/21.webp" alt="" loading="lazy" />
+    <img src="images/39-life-doesn-t-wait-for-perfect-moments-it.png" alt="" loading="lazy" />
+    <img src="images/28-never-give-up-never-surrender.jpeg" alt="" loading="lazy" />
+    <img src="images/20.webp" alt="" loading="lazy" />
+    <img src="images/38.webp" alt="" loading="lazy" />
+    <img src="images/1.jpeg" alt="" loading="lazy" />
+    <img src="images/16.jpeg" alt="" loading="lazy" />
+    <img src="images/33.webp" alt="" loading="lazy" />
+    <img src="images/60-poster.webp" alt="" loading="lazy" />
+    <img src="images/54.webp" alt="" loading="lazy" />
+    <img src="images/27-for-your-mental-health.jpeg" alt="" loading="lazy" />
+    <img src="images/37.webp" alt="" loading="lazy" />
+    <img src="images/19-starting-from-experience.jpeg" alt="" loading="lazy" />
+    <img src="images/45.webp" alt="" loading="lazy" />
+    <img src="images/32-don-t-believe-what-your-eyes-are-telling.png" alt="" loading="lazy" />
+    <img src="images/62.webp" alt="" loading="lazy" />
+    <img src="images/30-empathy-is-not-weakness.jpeg" alt="" loading="lazy" />
+    <img src="images/36.webp" alt="" loading="lazy" />
+    <img src="images/42.webp" alt="" loading="lazy" />
+    <img src="images/3.jpeg" alt="" loading="lazy" />
+    <img src="images/43.webp" alt="" loading="lazy" />
+    <img src="images/8.jpeg" alt="" loading="lazy" />
+    <img src="images/35.webp" alt="" loading="lazy" />
+    <img src="images/52.webp" alt="" loading="lazy" />
+    <img src="images/11.jpeg" alt="" loading="lazy" />
+    <img src="images/23.webp" alt="" loading="lazy" />
+    <img src="images/17.webp" alt="" loading="lazy" />
+    <img src="images/25.webp" alt="" loading="lazy" />
+    <img src="images/26-you-got-through-monday-well-done.jpg" alt="" loading="lazy" />
+    <img src="images/15-smooth-sea.jpeg" alt="" loading="lazy" />
+    <img src="images/4.jpeg" alt="" loading="lazy" />
+    <img src="images/07-my-new-life-goal.jpeg" alt="" loading="lazy" />
+    <img src="images/37-don-t-let-today-s-disappointments-cast-a.png" alt="" loading="lazy" />
+    <img src="images/09-puzzling-but-possibly-inspiring.jpeg" alt="" loading="lazy" />
+    <img src="images/22.webp" alt="" loading="lazy" />
+    <img src="images/49.webp" alt="" loading="lazy" />
+    <img src="images/29-i-know-it-seems-like-it-will-last-foreve.jpeg" alt="" loading="lazy" />
+    <img src="images/03-you-are-worthy.jpeg" alt="" loading="lazy" />
+    <img src="images/31.webp" alt="" loading="lazy" />
+    <img src="images/13.jpeg" alt="" loading="lazy" />
+    <img src="images/25-motivation-to-start.jpeg" alt="" loading="lazy" />
+    <img src="images/36-some-nights-the-moon-s-barely-there-stil.jpg" alt="" loading="lazy" />
+    <img src="images/40.webp" alt="" loading="lazy" />
+    <img src="images/17-push-yourself.jpeg" alt="" loading="lazy" />
+    <img src="images/08-just-not-finished.jpeg" alt="" loading="lazy" />
+    <img src="images/18-how-to-be-successful.jpeg" alt="" loading="lazy" />
+    <img src="images/50.webp" alt="" loading="lazy" />
+    <img src="images/58.webp" alt="" loading="lazy" />
+    <img src="images/9.jpeg" alt="" loading="lazy" />
+    <img src="images/5.jpeg" alt="" loading="lazy" />
+    <img src="images/15.jpeg" alt="" loading="lazy" />
+    <img src="images/42-if-you-re-trying-to-get-your-shit-togeth.jpeg" alt="" loading="lazy" />
+    <img src="images/27.webp" alt="" loading="lazy" />
+    <img src="images/53.webp" alt="" loading="lazy" />
+    <img src="images/16-doubt.webp" alt="" loading="lazy" />
+    <img src="images/01-brave-pup.jpeg" alt="" loading="lazy" />
+    <img src="images/61.webp" alt="" loading="lazy" />
+    <img src="images/34.webp" alt="" loading="lazy" />
+    <img src="images/6.jpeg" alt="" loading="lazy" />
+    <img src="images/32.webp" alt="" loading="lazy" />
+    <img src="images/56.webp" alt="" loading="lazy" />
+    <img src="images/18.webp" alt="" loading="lazy" />
+    <img src="images/41-what-if-it-is-keepthefaith-hope-keepgoin.jpeg" alt="" loading="lazy" />
+    <img src="images/57.webp" alt="" loading="lazy" />
+    <img src="images/44-even-paused-moments-have-hidden-blessing.png" alt="" loading="lazy" />
+    <img src="images/38-opportunity-favors-motion-by-jt-nenza-yo.png" alt="" loading="lazy" />
+    <img src="images/20-believe-in-yourself.png" alt="" loading="lazy" />
+    <img src="images/19.webp" alt="" loading="lazy" />
+    <img src="images/55.webp" alt="" loading="lazy" />
+    <img src="images/7.jpeg" alt="" loading="lazy" />
+    <img src="images/06-it-is-darkness.jpeg" alt="" loading="lazy" />
+    <img src="images/33-how-to-stay-resilient-in-hard-times-4-wa.jpeg" alt="" loading="lazy" />
+    <img src="images/43-success-isn-t-the-absence-of-failure-it-.png" alt="" loading="lazy" />
+    <img src="images/11-you-are-stronger.jpeg" alt="" loading="lazy" />
+    <img src="images/40-sometimes-it-s-the-storms-we-never-wante.png" alt="" loading="lazy" />
+    <img src="images/51.webp" alt="" loading="lazy" />
+    <img src="images/12-healthy-reminder.jpeg" alt="" loading="lazy" />
+    <img src="images/14-it-s-a-marathon.jpeg" alt="" loading="lazy" />
+    <img src="images/2.jpeg" alt="" loading="lazy" />
+    <img src="images/21-keep-watering-yourself.jpeg" alt="" loading="lazy" />
+    <img src="images/23-harbor.png" alt="" loading="lazy" />
+    <img src="images/59-poster.webp" alt="" loading="lazy" />
+    <img src="images/04-from-little-things-big-things-grow.jpeg" alt="" loading="lazy" />
+    <img src="images/12.jpeg" alt="" loading="lazy" />
+    <img src="images/47.webp" alt="" loading="lazy" />
+  </div>
 </body>
 </html>
