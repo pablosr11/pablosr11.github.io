@@ -370,6 +370,33 @@
         defer
         src="https://scripts.simpleanalyticscdn.com/latest.js"
       ></script>
+      <script>
+        (function () {
+          function track(name, props) {
+            try {
+              if (window.umami && typeof window.umami.track === "function") {
+                window.umami.track(name, props || {});
+              }
+            } catch (e) {}
+          }
+          document.addEventListener("click", function (e) {
+            var t = e.target;
+            if (t && t.id === "night") { track("theme_toggle", { mode: "light" }); return; }
+            if (t && t.id === "day") { track("theme_toggle", { mode: "dark" }); return; }
+            var a = t && t.closest ? t.closest("a[href]") : null;
+            if (!a) return;
+            var href = a.getAttribute("href") || "";
+            if (!href || href === "#") return;
+            if (/twitter\.com|x\.com/i.test(href)) {
+              track("social_click", { network: "twitter" });
+            } else if (/linkedin\.com/i.test(href)) {
+              track("social_click", { network: "linkedin" });
+            } else {
+              track("project_click", { target: (a.textContent || "").trim().slice(0, 60), href: href });
+            }
+          });
+        })();
+      </script>
       <noscript
         ><img
           src="https://queue.simpleanalyticscdn.com/noscript.gif"
