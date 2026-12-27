@@ -376,9 +376,39 @@
             try {
               if (window.umami && typeof window.umami.track === "function") {
                 window.umami.track(name, props || {});
+                return true;
               }
             } catch (e) {}
+            return false;
           }
+
+          // Capture landing source (UTM > referrer > direct) & clean URL bar
+          var params = new URLSearchParams(location.search || "");
+          var utmSource = (params.get("utm_source") || "").trim().toLowerCase();
+          var utmMedium = (params.get("utm_medium") || "").trim().toLowerCase();
+          var refHost = "";
+          if (document.referrer) {
+            try {
+              var rh = new URL(document.referrer).hostname.replace(/^www\./, "");
+              if (rh && rh !== location.hostname.replace(/^www\./, "")) refHost = rh;
+            } catch (e) {}
+          }
+          var source = utmSource || refHost || "direct";
+          var sent = false;
+          function sendLanding() {
+            if (sent) return;
+            if (track("landing_source", { source: source, medium: utmMedium || (refHost ? "referral" : "direct") })) {
+              sent = true;
+              if (utmSource && window.history && history.replaceState) {
+                history.replaceState(null, "", location.pathname + location.hash);
+              }
+            }
+          }
+          window.addEventListener("load", function () {
+            sendLanding();
+            if (!sent) setTimeout(sendLanding, 800);
+          });
+
           document.addEventListener("click", function (e) {
             var t = e.target;
             if (t && t.id === "night") { track("theme_toggle", { mode: "light" }); return; }
