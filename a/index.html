@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#faf6ee" />
+  <title>Pablo Sanderson — Concept A (Wiggly Notebook)</title>
+  <link rel="icon" type="image/png" href="../images/pablo-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf6ee;
+      --card: #fffdf8;
+      --tint: #f2ebe0;
+      --ink: #1c1b19;
+      --muted: #666057;
+      --red: #d93829;
+      --yellow: rgba(250, 204, 21, 0.38);
+      --green: #15803d;
+      --hand: "Patrick Hand", cursive, sans-serif;
+      --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(28,27,25,0.05) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 36px 18px 72px; }
+    .hero {
+      display: flex; align-items: center; gap: 18px;
+      padding-bottom: 22px; margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+      border-bottom-left-radius: 220px 4px;
+      border-bottom-right-radius: 180px 3px;
+    }
+    .avatar {
+      width: 74px; height: 74px; flex-shrink: 0; object-fit: cover;
+      border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 rgba(28,27,25,0.2);
+      transform: rotate(-3deg);
+    }
+    h1 { font-family: var(--hand); font-size: 2.35rem; margin: 0 0 4px; line-height: 1; }
+    .bio { margin: 0; font-size: 0.96rem; color: var(--ink); }
+    .bio-sub { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .hl { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%); padding: 0 3px; font-weight: 600; }
+    a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.8px; text-underline-offset: 3px; }
+    a:hover { color: var(--red); }
+
+    .sec-title {
+      font-family: var(--hand); font-size: 1.45rem; margin: 28px 0 12px;
+      display: inline-flex; align-items: center; gap: 8px;
+      border-bottom: 3px solid var(--red); padding-bottom: 2px;
+    }
+    .sec-title.muted { border-bottom-color: var(--ink); }
+    .sec-title.nap { border-bottom: 2px dashed var(--muted); color: var(--muted); }
+
+    .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .card {
+      display: block; text-decoration: none;
+      background: var(--card); border: 2px solid var(--ink);
+      border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
+      padding: 15px 16px;
+      box-shadow: 3px 3px 0 rgba(28,27,25,0.16);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card:hover { transform: translate(-1px, -2px); box-shadow: 4px 5px 0 var(--ink); color: var(--ink); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-emoji { font-size: 1.45rem; }
+    .pill-live {
+      font-family: var(--hand); font-size: 0.85rem; padding: 1px 9px;
+      border: 1.5px solid var(--green); color: var(--green);
+      background: rgba(21,128,61,0.08); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    }
+    .card h3 { font-family: var(--hand); font-size: 1.32rem; margin: 0 0 3px; }
+    .card p { margin: 0; font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+    .list-box {
+      background: var(--card); border: 2px solid var(--ink);
+      border-radius: 22px 16px 24px 18px / 16px 24px 18px 22px;
+      padding: 12px 18px; box-shadow: 2px 3px 0 rgba(28,27,25,0.12);
+    }
+    .list-row {
+      padding: 7px 0; border-bottom: 1.5px dashed rgba(28,27,25,0.16);
+      font-size: 0.93rem;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .nap-row { color: var(--muted); opacity: 0.78; }
+    .nap-row a { color: var(--muted); }
+
+    .prev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .prev-card {
+      background: var(--tint); border: 1.8px solid var(--ink);
+      border-radius: 14px 18px 15px 12px / 15px 12px 18px 14px;
+      padding: 12px 14px;
+    }
+    .prev-card h4 { font-family: var(--hand); font-size: 1.25rem; margin: 0 0 2px; }
+    .prev-card .role { font-size: 0.84rem; color: var(--muted); }
+    .switcher {
+      margin-top: 40px; padding-top: 16px; border-top: 1.5px dashed rgba(28,27,25,0.25);
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted);
+    }
+    .sw-pill {
+      text-decoration: none; padding: 3px 10px; border: 1.5px solid var(--ink);
+      border-radius: 999px; font-family: var(--hand); font-size: 0.95rem; background: var(--card);
+    }
+    .sw-pill.active { background: var(--ink); color: var(--card); }
+    @media (max-width: 540px) { .hero { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="../images/pablo-avatar.png" alt="Pablo Sanderson" class="avatar" />
+      <div>
+        <h1>Hi, I'm Pablo.</h1>
+        <p class="bio">
+          I build software. I've been building at <a href="https://revolut.com/" target="_blank" rel="noopener">Revolut</a>
+          for the last <span id="counter" class="hl">...</span>.
+        </p>
+        <p class="bio-sub">
+          Singapore &gt; London &gt; Frankfurt &gt; Gran Canaria 🇮🇨 · Reach out on
+          <a href="https://twitter.com/psiesta11" target="_blank" rel="noopener">Twitter</a> &amp;
+          <a href="https://www.linkedin.com/in/pablosanderson/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </header>
+
+    <h2 class="sec-title">LIVE</h2>
+    <div class="live-grid">
+      <a class="card" href="https://donethere.app" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-emoji">🗺️</span><span class="pill-live">● live</span></div>
+        <h3>DoneThere</h3>
+        <p>Checklists for non-tourists</p>
+      </a>
+      <a class="card" href="https://www.psiesta.com/mando/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-emoji">🐼</span><span class="pill-live">● live</span></div>
+        <h3>Mando</h3>
+        <p>Mandarin you'll actually use</p>
+      </a>
+      <a class="card" href="https://sgfoodmap.com" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-emoji">🍽️</span><span class="pill-live">● live</span></div>
+        <h3>SG Food Map</h3>
+        <p>Find Michelin restaurants in Singapore</p>
+      </a>
+    </div>
+
+    <h2 class="sec-title muted">NOT-SO-ACTIVE</h2>
+    <div class="list-box">
+      <div class="list-row">🧾 Digitalise <a href="https://recibon.com" target="_blank" rel="noopener">your receipts</a></div>
+      <div class="list-row">💌 Send <a href="https://www.psiesta.com/oripostales" target="_blank" rel="noopener">handwritten memories</a> to anyone</div>
+      <div class="list-row">🏠 House auctions <a href="https://www.psiesta.com/subastas-casas-spain/" target="_blank" rel="noopener">in Spain</a></div>
+      <div class="list-row">🎬 Films VOSE <a href="https://www.psiesta.com/vose-gran-canaria/" target="_blank" rel="noopener">in Gran Canaria</a></div>
+      <div class="list-row">💪 A wall of <a href="https://www.psiesta.com/vamos/" target="_blank" rel="noopener">keep-going memes</a></div>
+      <div class="list-row">🌍 <a href="https://coratravels.com" target="_blank" rel="noopener">Travel guides like a local</a></div>
+      <div class="list-row">🛂 Do you <a href="https://visa.psiesta.com" target="_blank" rel="noopener">need a visa?</a></div>
+      <div class="list-row">📄 <a href="https://docs.psiesta.com" target="_blank" rel="noopener">Interrogate</a> your documents</div>
+      <div class="list-row">🚀 BTC prices <a href="https://btc.psiesta.com/ob" target="_blank" rel="noopener">in real time</a></div>
+      <div class="list-row">🧠 <a href="https://wiki.psiesta.com" target="_blank" rel="noopener">Read Wikipedia</a> offline</div>
+      <div class="list-row">💼 <a href="https://calc.psiesta.com" target="_blank" rel="noopener">Work calculator</a></div>
+    </div>
+
+    <h2 class="sec-title nap">NAPPING</h2>
+    <div class="list-box">
+      <div class="list-row nap-row">⏸ <s>Events <a href="https://events.psiesta.com" target="_blank" rel="noopener">today in London</a></s></div>
+      <div class="list-row nap-row">⏸ <s><a href="https://www.theoldpic.com/index.html" target="_blank" rel="noopener">Bring old pictures to life</a></s></div>
+    </div>
+
+    <h2 class="sec-title muted">PREVIOUSLY 🕺</h2>
+    <div class="prev-grid">
+      <div class="prev-card"><h4><a href="https://tryspecter.com/" target="_blank" rel="noopener">Specter</a></h4><div class="role">Senior Software Engineer · 2021–2023</div></div>
+      <div class="prev-card"><h4><a href="https://eigentech.com/" target="_blank" rel="noopener">Eigen</a></h4><div class="role">Software Engineer · 2019–2021</div></div>
+      <div class="prev-card"><h4>La Canaria (Tech Consultancy)</h4><div class="role">Founder · 2019–</div></div>
+      <div class="prev-card"><h4><a href="https://www.instagram.com/foodtobento/" target="_blank" rel="noopener">Food to Bento</a></h4><div class="role">Founder · 2018–2019</div></div>
+    </div>
+
+    <nav class="switcher">
+      <span>Concepts:</span>
+      <a class="sw-pill active" href="../a/">A · Notebook</a>
+      <a class="sw-pill" href="../b/">B · Bento</a>
+      <a class="sw-pill" href="../c/">C · Editorial</a>
+      <a class="sw-pill" href="../d/">D · Terminal</a>
+      <a class="sw-pill" href="../e/">E · Sunset</a>
+      <a class="sw-pill" href="../">Current</a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      var start = new Date("Feb 26, 2024 09:00:00").getTime();
+      function tick() {
+        var d = Date.now() - start;
+        var days = Math.floor(d / 86400000);
+        var hrs = Math.floor((d % 86400000) / 3600000);
+        var mins = Math.floor((d % 3600000) / 60000);
+        var secs = Math.floor((d % 60000) / 1000);
+        document.getElementById("counter").textContent =
+          days + "d " + hrs + "h " + mins + "m " + secs + "s";
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f9f8f5" />
+  <title>Pablo Sanderson — Concept C (Swiss Editorial)</title>
+  <link rel="icon" type="image/png" href="../images/pablo-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f9f8f5;
+      --ink: #141413;
+      --muted: #6f6d67;
+      --rule: #dfddd6;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    h1 { font-family: var(--serif); font-size: 3.3rem; font-weight: 400; line-height: 1.02; margin: 0 0 18px; letter-spacing: -0.02em; }
+    h1 em { font-style: italic; }
+    .lead { font-size: 1.02rem; color: #2b2a27; margin: 0 0 12px; }
+    .lead a, .contact a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .lead a:hover, .contact a:hover { text-decoration-thickness: 2px; }
+    .contact { font-size: 0.88rem; color: var(--muted); margin: 0 0 42px; }
+    .mono { font-family: var(--mono); font-size: 0.85em; }
+
+    .section { margin-bottom: 38px; }
+    .sec-label {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--ink); margin: 0 0 4px;
+      display: flex; justify-content: space-between;
+    }
+    .row {
+      display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: baseline;
+      padding: 13px 0; border-bottom: 1px solid var(--rule);
+      text-decoration: none; color: var(--ink); transition: padding-left 0.15s ease;
+    }
+    a.row:hover { padding-left: 6px; }
+    .idx { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+    .row-title { font-family: var(--serif); font-size: 1.48rem; line-height: 1.15; }
+    .row-title.small { font-family: var(--sans); font-size: 0.94rem; font-weight: 500; }
+    .row-desc { font-size: 0.82rem; color: var(--muted); display: block; margin-top: 2px; }
+    .row-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .row.nap { opacity: 0.5; }
+    .row.nap .row-title { text-decoration: line-through; }
+
+    .switcher { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.75rem; }
+    .switcher a { color: var(--muted); text-decoration: none; }
+    .switcher a.active, .switcher a:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 540px) {
+      h1 { font-size: 2.6rem; }
+      .row { grid-template-columns: 28px 1fr; }
+      .row-tag { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Singapore · London · Frankfurt · Gran Canaria 🇮🇨</div>
+    <h1>Hi, I'm <em>Pablo</em>.</h1>
+    <p class="lead">
+      I build software. Currently building at <a href="https://revolut.com/" target="_blank" rel="noopener">Revolut</a>
+      for <span id="counter" class="mono">...</span>.
+    </p>
+    <p class="contact">
+      Reach out on <a href="https://twitter.com/psiesta11" target="_blank" rel="noopener">Twitter</a> or
+      <a href="https://www.linkedin.com/in/pablosanderson/" target="_blank" rel="noopener">LinkedIn</a>.
+    </p>
+
+    <section class="section">
+      <div class="sec-label"><span>Live</span><span>03</span></div>
+      <a class="row" href="https://donethere.app" target="_blank" rel="noopener">
+        <span class="idx">01</span>
+        <span><span class="row-title">DoneThere</span><span class="row-desc">Checklists for non-tourists</span></span>
+        <span class="row-tag">donethere.app ↗</span>
+      </a>
+      <a class="row" href="https://www.psiesta.com/mando/" target="_blank" rel="noopener">
+        <span class="idx">02</span>
+        <span><span class="row-title">Mando</span><span class="row-desc">Mandarin you'll actually use</span></span>
+        <span class="row-tag">psiesta.com/mando ↗</span>
+      </a>
+      <a class="row" href="https://sgfoodmap.com" target="_blank" rel="noopener">
+        <span class="idx">03</span>
+        <span><span class="row-title">SG Food Map</span><span class="row-desc">Find Michelin restaurants in Singapore</span></span>
+        <span class="row-tag">sgfoodmap.com ↗</span>
+      </a>
+    </section>
+
+    <section class="section">
+      <div class="sec-label"><span>Not-so-active</span><span>11</span></div>
+      <a class="row" href="https://recibon.com" target="_blank" rel="noopener"><span class="idx">01</span><span class="row-title small">Digitalise your receipts</span><span class="row-tag">recibon.com ↗</span></a>
+      <a class="row" href="https://www.psiesta.com/oripostales" target="_blank" rel="noopener"><span class="idx">02</span><span class="row-title small">Send handwritten memories to anyone</span><span class="row-tag">/oripostales ↗</span></a>
+      <a class="row" href="https://www.psiesta.com/subastas-casas-spain/" target="_blank" rel="noopener"><span class="idx">03</span><span class="row-title small">House auctions in Spain</span><span class="row-tag">/subastas-casas-spain ↗</span></a>
+      <a class="row" href="https://www.psiesta.com/vose-gran-canaria/" target="_blank" rel="noopener"><span class="idx">04</span><span class="row-title small">Films VOSE in Gran Canaria</span><span class="row-tag">/vose-gran-canaria ↗</span></a>
+      <a class="row" href="https://www.psiesta.com/vamos/" target="_blank" rel="noopener"><span class="idx">05</span><span class="row-title small">A wall of keep-going memes</span><span class="row-tag">/vamos ↗</span></a>
+      <a class="row" href="https://coratravels.com" target="_blank" rel="noopener"><span class="idx">06</span><span class="row-title small">Travel guides like a local</span><span class="row-tag">coratravels.com ↗</span></a>
+      <a class="row" href="https://visa.psiesta.com" target="_blank" rel="noopener"><span class="idx">07</span><span class="row-title small">Do you need a visa?</span><span class="row-tag">visa.psiesta.com ↗</span></a>
+      <a class="row" href="https://docs.psiesta.com" target="_blank" rel="noopener"><span class="idx">08</span><span class="row-title small">Interrogate your documents</span><span class="row-tag">docs.psiesta.com ↗</span></a>
+      <a class="row" href="https://btc.psiesta.com/ob" target="_blank" rel="noopener"><span class="idx">09</span><span class="row-title small">BTC prices in real time</span><span class="row-tag">btc.psiesta.com ↗</span></a>
+      <a class="row" href="https://wiki.psiesta.com" target="_blank" rel="noopener"><span class="idx">10</span><span class="row-title small">Read Wikipedia offline</span><span class="row-tag">wiki.psiesta.com ↗</span></a>
+      <a class="row" href="https://calc.psiesta.com" target="_blank" rel="noopener"><span class="idx">11</span><span class="row-title small">Work calculator</span><span class="row-tag">calc.psiesta.com ↗</span></a>
+    </section>
+
+    <section class="section">
+      <div class="sec-label"><span>Napping</span><span>02</span></div>
+      <a class="row nap" href="https://events.psiesta.com" target="_blank" rel="noopener"><span class="idx">—</span><span class="row-title small">Events today in London</span><span class="row-tag">paused</span></a>
+      <a class="row nap" href="https://www.theoldpic.com/index.html" target="_blank" rel="noopener"><span class="idx">—</span><span class="row-title small">Bring old pictures to life</span><span class="row-tag">paused</span></a>
+    </section>
+
+    <section class="section">
+      <div class="sec-label"><span>Previously</span><span>2018–2023</span></div>
+      <a class="row" href="https://tryspecter.com/" target="_blank" rel="noopener"><span class="idx">01</span><span><span class="row-title small">Specter</span><span class="row-desc">Senior Software Engineer</span></span><span class="row-tag">2021–2023</span></a>
+      <a class="row" href="https://eigentech.com/" target="_blank" rel="noopener"><span class="idx">02</span><span><span class="row-title small">Eigen</span><span class="row-desc">Software Engineer</span></span><span class="row-tag">2019–2021</span></a>
+      <div class="row"><span class="idx">03</span><span><span class="row-title small">La Canaria (Tech Consultancy)</span><span class="row-desc">Founder</span></span><span class="row-tag">2019–</span></div>
+      <a class="row" href="https://www.instagram.com/foodtobento/" target="_blank" rel="noopener"><span class="idx">04</span><span><span class="row-title small">Food to Bento</span><span class="row-desc">Founder</span></span><span class="row-tag">2018–2019</span></a>
+    </section>
+
+    <nav class="switcher">
+      <a href="../a/">[A] Notebook</a>
+      <a href="../b/">[B] Bento</a>
+      <a class="active" href="../c/">[C] Editorial</a>
+      <a href="../d/">[D] Terminal</a>
+      <a href="../e/">[E] Sunset</a>
+      <a href="../">[Current]</a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      var start = new Date("Feb 26, 2024 09:00:00").getTime();
+      function tick() {
+        var d = Date.now() - start;
+        var days = Math.floor(d / 86400000);
+        var hrs = Math.floor((d % 86400000) / 3600000);
+        var mins = Math.floor((d % 3600000) / 60000);
+        var secs = Math.floor((d % 60000) / 1000);
+        document.getElementById("counter").textContent = days + "d " + hrs + "h " + mins + "m " + secs + "s";
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
