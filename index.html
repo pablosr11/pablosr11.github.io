@@ -1,449 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Pablo Sanderson</title>
-    <meta name="description" content="Welcome to my site" />
-    <meta name="author" content="Pablo Sanderson" />
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#faf6ee" />
+  <title>Pablo Sanderson</title>
+  <meta name="description" content="Welcome to my site" />
+  <meta name="author" content="Pablo Sanderson" />
+  <link rel="icon" type="image/png" href="images/pablo-avatar.png" />
+  <link rel="apple-touch-icon" href="images/pablo-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="css/normalize.css" />
-    <link rel="stylesheet" href="css/animate.css" />
-    <link rel="icon" type="image/png" href="images/dot.png" />
-    <link rel="stylesheet" href="css/skeleton.css" />
-    <link rel="stylesheet" href="css/main.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-    <script>
-      $(document).ready(function () {
-        $("#night").click(function () {
-          $("body").addClass("light");
-          $("body").removeClass("dark");
-        });
-        $("#day").click(function () {
-          $("body").removeClass("light");
-          $("body").addClass("dark");
-        });
-      });
-    </script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-REWGEEDN95"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-REWGEEDN95");
+  </script>
 
-    <script>
-      // Set the date we're counting down to
-      var countDownDate = new Date("Feb 26, 2024 09:00:00").getTime();
-
-      // Update the count down every 1 second
-      var x = setInterval(function () {
-        // Get todays date and time
-        var now = new Date().getTime();
-
-        // Find the distance between now and the count down date
-        var distance = now - countDownDate;
-
-        // Time calculations for days, hours, minutes and seconds
-        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        var hours = Math.floor(
-          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
-        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-        // Output the result in an element with id="counter"
-        document.getElementById("counter").innerHTML =
-          days +
-          " days, " +
-          hours +
-          " hour" +
-          (hours === 1 ? "" : "s") +
-          ", " +
-          minutes +
-          " minute" +
-          (minutes === 1 ? "" : "s") +
-          ", and " +
-          seconds +
-          " second" +
-          (seconds === 1 ? "" : "s");
-
-        // If the count down errors, write some text
-        if (distance < 0) {
-          clearInterval(x);
-          document.getElementById("counter").innerHTML = "year";
-        }
-      }, 1000);
-    </script>
-
-    <!-- Google Analytics
-    –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-REWGEEDN95"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-REWGEEDN95");
-    </script>
+  <!-- Umami Analytics -->
   <script defer src="https://anal.coratravels.com/script.js" data-website-id="d541d370-cdb9-4fe0-8007-a62593a80b01"></script>
-  </head>
 
-  <body>
-    <!-- Primary Page Layout
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <style>
+    :root {
+      --paper: #faf6ee;
+      --card: #fffdf8;
+      --tint: #f2ebe0;
+      --ink: #1c1b19;
+      --muted: #666057;
+      --red: #d93829;
+      --yellow: rgba(250, 204, 21, 0.38);
+      --green: #15803d;
+      --hand: "Patrick Hand", cursive, sans-serif;
+      --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    ::selection { background: var(--yellow); color: var(--ink); }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(28, 27, 25, 0.05) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 36px 18px 72px; }
+    .hero {
+      display: flex; align-items: center; gap: 18px;
+      padding-bottom: 22px; margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+      border-bottom-left-radius: 220px 4px;
+      border-bottom-right-radius: 180px 3px;
+    }
+    .avatar {
+      width: 74px; height: 74px; flex-shrink: 0; object-fit: cover;
+      border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 rgba(28, 27, 25, 0.2);
+      transform: rotate(-3deg);
+    }
+    h1 { font-family: var(--hand); font-size: 2.35rem; margin: 0 0 4px; line-height: 1; }
+    .bio { margin: 0; font-size: 0.96rem; color: var(--ink); }
+    .bio-sub { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .hl {
+      background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%);
+      padding: 0 3px; font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+    a {
+      color: var(--ink); font-weight: 600;
+      text-decoration: underline; text-decoration-thickness: 1.8px; text-underline-offset: 3px;
+    }
+    a:hover { color: var(--red); }
 
-    <body class="dark">
-      <div class="container animated fadeIn one">
-        <div class="row group">
-          <div class="three columns icon">
-            <img src="images/moon.svg" id="night" />
-            <img src="images/sun.svg" id="day" />
-          </div>
-          <div class="six columns offset-by-three">
-            <h1 class="dark">Hi, I'm Pablo.</h1>
-            <div class="animated fadeIn two">
-              <p>
-                I build software. I've been building at
-                <a href="https://revolut.com/" target="_blank" class="underline"
-                  >Revolut</a
-                >
-                for the last <span id="counter"><br /></span>.
-              </p>
+    .sec-title {
+      font-family: var(--hand); font-size: 1.45rem; margin: 28px 0 12px;
+      display: inline-flex; align-items: center; gap: 8px;
+      border-bottom: 3px solid var(--red); padding-bottom: 2px;
+    }
+    .sec-title.muted { border-bottom-color: var(--ink); }
+    .sec-title.nap { border-bottom: 2px dashed var(--muted); color: var(--muted); }
 
-              <p>
-                I live in Singapore > London > Frankfurt > Gran Canaria 🇮🇨 Reach out 🤝 on
-                <a
-                  href="https://twitter.com/psiesta11"
-                  target="_blank"
-                  class="underline"
-                  >Twitter</a
-                >
-                and
-                <a
-                  href="https://www.linkedin.com/in/pablosanderson/"
-                  target="_blank"
-                  class="underline"
-                >
-                  LinkedIn</a
-                >
-              </p>
+    .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .card {
+      display: block; text-decoration: none;
+      background: var(--card); border: 2px solid var(--ink);
+      border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
+      padding: 15px 16px;
+      box-shadow: 3px 3px 0 rgba(28, 27, 25, 0.16);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card:hover { transform: translate(-1px, -2px); box-shadow: 4px 5px 0 var(--ink); color: var(--ink); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-emoji { font-size: 1.45rem; }
+    .pill-live {
+      font-family: var(--hand); font-size: 0.85rem; padding: 1px 9px;
+      border: 1.5px solid var(--green); color: var(--green);
+      background: rgba(21, 128, 61, 0.08);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    }
+    .card h3 { font-family: var(--hand); font-size: 1.32rem; margin: 0 0 3px; }
+    .card p { margin: 0; font-size: 0.85rem; color: var(--muted); font-weight: 400; }
 
-              <h4 class="animated fadeIn three">LIVE</h4>
+    .list-box {
+      background: var(--card); border: 2px solid var(--ink);
+      border-radius: 22px 16px 24px 18px / 16px 24px 18px 22px;
+      padding: 12px 18px; box-shadow: 2px 3px 0 rgba(28, 27, 25, 0.12);
+    }
+    .list-row {
+      padding: 7px 0; border-bottom: 1.5px dashed rgba(28, 27, 25, 0.16);
+      font-size: 0.93rem;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .nap-row { color: var(--muted); opacity: 0.78; }
+    .nap-row a { color: var(--muted); }
 
-              <div class="row group">
-                <div>
-                  🗺️
-                  <a
-                    href="https://donethere.app"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >checklists for <strong>non-tourists</strong></a
-                  >
-                </div>
-                <div>
-                  🐼
-                  <a
-                    href="https://www.psiesta.com/mando/"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    ><strong>mandarin</strong> immersion</a
-                  >
-                </div>
-                <div>
-                  🍽️
-                  <a
-                    href="https://sgfoodmap.com"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >your <strong>sg map</strong> — food, coffee, kids, bikes</a
-                  >
-                </div>
-              </div>
+    .prev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .prev-card {
+      background: var(--tint); border: 1.8px solid var(--ink);
+      border-radius: 14px 18px 15px 12px / 15px 12px 18px 14px;
+      padding: 12px 14px;
+    }
+    .prev-card h4 { font-family: var(--hand); font-size: 1.25rem; margin: 0 0 2px; }
+    .prev-card .role { font-size: 0.84rem; color: var(--muted); }
 
-              <div class="spacer24"></div>
-
-              <h4 class="animated fadeIn three">NOT-SO-ACTIVE</h4>
-
-              <div class="row group">
-                <div>
-                  🌍
-                  <a
-                    href="https://coratravels.com"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >travel guides like a local</a
-                  >
-                </div>
-                <div>
-                  🧾 digitalise
-                  <a
-                    href="https://recibon.com"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >your receipts</a
-                  >
-                </div>
-                <div>
-                  🚀 btc prices
-                  <a
-                    href="https://btc.psiesta.com/ob"
-                    target="_blank"
-                    class="underline"
-                    >in real time</a
-                  >
-                </div>
-                <div>
-                  🙇
-                  <a
-                    href="https://www.psiesta.com/vamos/"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >motivacion</a
-                  >
-                </div>
-                <div>
-                  <a
-                    href="https://docs.psiesta.com"
-                    target="_blank"
-                    class="underline"
-                  >
-                    📄 interrogate
-                  </a>
-                  your documents
-                </div>
-                <div>
-                  🧠
-                  <a
-                    href="https://wiki.psiesta.com"
-                    target="_blank"
-                    class="underline"
-                    >read wikipedia</a
-                  >
-                  offline
-                </div>
-                <div>
-                  💼
-                  <a
-                    href="https://calc.psiesta.com"
-                    target="_blank"
-                    class="underline"
-                    >work calculator</a
-                  >
-                </div>
-              </div>
-
-              <div class="spacer24"></div>
-
-              <h4 class="animated fadeIn three">NAPPING</h4>
-
-              <div class="row group">
-                <div>
-                  <span title="Discontinued">⏸</span> <s>send
-                  <a
-                    href="https://www.psiesta.com/oripostales"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >handwritten memories</a
-                  > to anyone</s>
-                </div>
-                <div>
-                  <span title="Discontinued">⏸</span> <s>house auctions
-                  <a
-                    href="https://www.psiesta.com/subastas-casas-spain/"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >in spain</a
-                  ></s>
-                </div>
-                <div>
-                  <span title="Discontinued">⏸</span> <s>films vose
-                  <a
-                    href="https://www.psiesta.com/vose-gran-canaria/"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >in gran canaria</a
-                  ></s>
-                </div>
-                <div>
-                  <span title="Discontinued">⏸</span> <s>do you need a visa?</s>
-                </div>
-                <div>
-                  <span title="Discontinued">⏸</span> <s>events
-                  <a
-                    href="https://events.psiesta.com"
-                    target="_blank"
-                    class="underline"
-                    >today in london</a
-                  ></s>
-                </div>
-                <div>
-                  <span title="Discontinued">⏸</span> <s>
-                  <a
-                    href="https://www.theoldpic.com/index.html"
-                    target="_blank"
-                    rel="noopener"
-                    class="underline"
-                    >bring old pictures to life</a
-                  ></s>
-                </div>
-              </div>
-
-              <div class="spacer48"></div>
-            </div>
-
-            <h4 class="animated fadeIn three">PREVIOUSLY 🕺</h4>
-
-            <div class="row group">
-              <div class="three columns animated fadeIn two">
-                <h2 class="dark">
-                  <a
-                    href="https://tryspecter.com/"
-                    target="_blank"
-                    class="underline"
-                    >Specter</a
-                  >
-                </h2>
-              </div>
-              <div class="three columns animated fadeIn two">
-                <h3>Senior Software Engineer</h3>
-                <h4>2021-2023</h4>
-              </div>
-            </div>
-
-            <div class="row group">
-              <div class="three columns animated fadeIn two">
-                <h2 class="dark">
-                  <a
-                    href="https://eigentech.com/"
-                    target="_blank"
-                    class="underline"
-                    >Eigen</a
-                  >
-                </h2>
-              </div>
-              <div class="three columns animated fadeIn two">
-                <h3>Software Engineer</h3>
-                <h4>2019-2021</h4>
-              </div>
-            </div>
-
-            <div class="row group">
-              <div class="three columns animated fadeIn two">
-                <h2 class="dark">
-                  <a href="#" target="_blank" class="underline"
-                    >La Canaria (Tech Consultancy)
-                  </a>
-                </h2>
-              </div>
-              <div class="three columns animated fadeIn two">
-                <h3>Founder</h3>
-                <h4>2019-</h4>
-              </div>
-            </div>
-
-            <div class="row group">
-              <div class="three columns animated fadeIn two">
-                <h2 class="dark">
-                  <a
-                    href="https://www.instagram.com/foodtobento/"
-                    target="_blank"
-                    class="underline"
-                    >Food to Bento
-                  </a>
-                </h2>
-              </div>
-              <div class="three columns animated fadeIn two">
-                <h3>Founder</h3>
-                <h4>2018-2019</h4>
-              </div>
-            </div>
-          </div>
-        </div>
+    @media (max-width: 540px) {
+      .hero { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="images/pablo-avatar.png" alt="Pablo Sanderson" class="avatar" />
+      <div>
+        <h1>Hi, I'm Pablo.</h1>
+        <p class="bio">
+          I build software. I've been building at <a href="https://revolut.com/" target="_blank" rel="noopener">Revolut</a>
+          for the last <span id="counter" class="hl">...</span>.
+        </p>
+        <p class="bio-sub">
+          Singapore &gt; London &gt; Frankfurt &gt; Gran Canaria 🇮🇨 · Reach out 🤝 on
+          <a href="https://twitter.com/psiesta11" target="_blank" rel="noopener">Twitter</a> &amp;
+          <a href="https://www.linkedin.com/in/pablosanderson/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
       </div>
-      <!-- 100% privacy-first analytics -->
-      <script
-        data-collect-dnt="true"
-        async
-        defer
-        src="https://scripts.simpleanalyticscdn.com/latest.js"
-      ></script>
-      <script>
-        (function () {
-          function track(name, props) {
-            try {
-              if (window.umami && typeof window.umami.track === "function") {
-                window.umami.track(name, props || {});
-                return true;
-              }
-            } catch (e) {}
-            return false;
-          }
+    </header>
 
-          // Capture landing source (UTM > referrer > direct) & clean URL bar
-          var params = new URLSearchParams(location.search || "");
-          var utmSource = (params.get("utm_source") || "").trim().toLowerCase();
-          var utmMedium = (params.get("utm_medium") || "").trim().toLowerCase();
-          var refHost = "";
-          if (document.referrer) {
-            try {
-              var rh = new URL(document.referrer).hostname.replace(/^www\./, "");
-              if (rh && rh !== location.hostname.replace(/^www\./, "")) refHost = rh;
-            } catch (e) {}
-          }
-          var source = utmSource || refHost || "direct";
-          var sent = false;
-          function sendLanding() {
-            if (sent) return;
-            if (track("landing_source", { source: source, medium: utmMedium || (refHost ? "referral" : "direct") })) {
-              sent = true;
-              if (utmSource && window.history && history.replaceState) {
-                history.replaceState(null, "", location.pathname + location.hash);
-              }
-            }
-          }
-          window.addEventListener("load", function () {
-            sendLanding();
-            if (!sent) setTimeout(sendLanding, 800);
-          });
+    <h2 class="sec-title">LIVE</h2>
+    <div class="live-grid">
+      <a class="card" href="https://donethere.app" target="_blank" rel="noopener" data-project="donethere">
+        <div class="card-top"><span class="card-emoji">🗺️</span><span class="pill-live">● live</span></div>
+        <h3>donethere</h3>
+        <p>checklists for non-tourists</p>
+      </a>
+      <a class="card" href="https://www.psiesta.com/mando/" target="_blank" rel="noopener" data-project="mando">
+        <div class="card-top"><span class="card-emoji">🐼</span><span class="pill-live">● live</span></div>
+        <h3>mando</h3>
+        <p>mandarin immersion</p>
+      </a>
+      <a class="card" href="https://sgfoodmap.com" target="_blank" rel="noopener" data-project="sg food map">
+        <div class="card-top"><span class="card-emoji">🍽️</span><span class="pill-live">● live</span></div>
+        <h3>sg food map</h3>
+        <p>your sg map — food, coffee, kids, bikes</p>
+      </a>
+    </div>
 
-          document.addEventListener("click", function (e) {
-            var t = e.target;
-            if (t && t.id === "night") { track("theme_toggle", { mode: "light" }); return; }
-            if (t && t.id === "day") { track("theme_toggle", { mode: "dark" }); return; }
-            var a = t && t.closest ? t.closest("a[href]") : null;
-            if (!a) return;
-            var href = a.getAttribute("href") || "";
-            if (!href || href === "#") return;
-            if (/twitter\.com|x\.com/i.test(href)) {
-              track("social_click", { network: "twitter" });
-            } else if (/linkedin\.com/i.test(href)) {
-              track("social_click", { network: "linkedin" });
-            } else {
-              track("project_click", { target: (a.textContent || "").trim().slice(0, 60), href: href });
-            }
-          });
-        })();
-      </script>
-      <noscript
-        ><img
-          src="https://queue.simpleanalyticscdn.com/noscript.gif"
-          alt=""
-          referrerpolicy="no-referrer-when-downgrade"
-      /></noscript>
-    </body>
+    <h2 class="sec-title muted">NOT-SO-ACTIVE</h2>
+    <div class="list-box">
+      <div class="list-row">🌍 <a href="https://coratravels.com" target="_blank" rel="noopener">travel guides like a local</a></div>
+      <div class="list-row">🧾 digitalise <a href="https://recibon.com" target="_blank" rel="noopener">your receipts</a></div>
+      <div class="list-row">🚀 btc prices <a href="https://btc.psiesta.com/ob" target="_blank" rel="noopener">in real time</a></div>
+      <div class="list-row">🙇 <a href="https://www.psiesta.com/vamos/" target="_blank" rel="noopener">motivacion</a></div>
+      <div class="list-row">📄 <a href="https://docs.psiesta.com" target="_blank" rel="noopener">interrogate</a> your documents</div>
+      <div class="list-row">🧠 <a href="https://wiki.psiesta.com" target="_blank" rel="noopener">read wikipedia</a> offline</div>
+      <div class="list-row">💼 <a href="https://calc.psiesta.com" target="_blank" rel="noopener">work calculator</a></div>
+    </div>
 
-    <!-- End Document
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  </body>
+    <h2 class="sec-title nap">NAPPING</h2>
+    <div class="list-box">
+      <div class="list-row nap-row">⏸ <s>send <a href="https://www.psiesta.com/oripostales" target="_blank" rel="noopener">handwritten memories</a> to anyone</s></div>
+      <div class="list-row nap-row">⏸ <s>house auctions <a href="https://www.psiesta.com/subastas-casas-spain/" target="_blank" rel="noopener">in spain</a></s></div>
+      <div class="list-row nap-row">⏸ <s>films vose <a href="https://www.psiesta.com/vose-gran-canaria/" target="_blank" rel="noopener">in gran canaria</a></s></div>
+      <div class="list-row nap-row">⏸ <s>do you need a visa?</s></div>
+      <div class="list-row nap-row">⏸ <s>events <a href="https://events.psiesta.com" target="_blank" rel="noopener">today in london</a></s></div>
+      <div class="list-row nap-row">⏸ <s><a href="https://www.theoldpic.com/index.html" target="_blank" rel="noopener">bring old pictures to life</a></s></div>
+    </div>
+
+    <h2 class="sec-title muted">PREVIOUSLY 🕺</h2>
+    <div class="prev-grid">
+      <div class="prev-card"><h4><a href="https://tryspecter.com/" target="_blank" rel="noopener">Specter</a></h4><div class="role">Senior Software Engineer · 2021–2023</div></div>
+      <div class="prev-card"><h4><a href="https://eigentech.com/" target="_blank" rel="noopener">Eigen</a></h4><div class="role">Software Engineer · 2019–2021</div></div>
+      <div class="prev-card"><h4>La Canaria (Tech Consultancy)</h4><div class="role">Founder · 2019–</div></div>
+      <div class="prev-card"><h4><a href="https://www.instagram.com/foodtobento/" target="_blank" rel="noopener">Food to Bento</a></h4><div class="role">Founder · 2018–2019</div></div>
+    </div>
+  </div>
+
+  <!-- 100% privacy-first analytics -->
+  <script data-collect-dnt="true" async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+  <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+
+  <script>
+    (function () {
+      // Live Revolut tenure counter
+      var start = new Date("Feb 26, 2024 09:00:00").getTime();
+      function tick() {
+        var d = Date.now() - start;
+        var days = Math.floor(d / 86400000);
+        var hrs = Math.floor((d % 86400000) / 3600000);
+        var mins = Math.floor((d % 3600000) / 60000);
+        var secs = Math.floor((d % 60000) / 1000);
+        document.getElementById("counter").textContent =
+          days + "d " + hrs + "h " + mins + "m " + secs + "s";
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Umami anonymous event tracking
+      function track(name, props) {
+        try {
+          if (window.umami && typeof window.umami.track === "function") {
+            window.umami.track(name, props || {});
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      var params = new URLSearchParams(location.search || "");
+      var utmSource = (params.get("utm_source") || "").trim().toLowerCase();
+      var utmMedium = (params.get("utm_medium") || "").trim().toLowerCase();
+      var refHost = "";
+      if (document.referrer) {
+        try {
+          var rh = new URL(document.referrer).hostname.replace(/^www\./, "");
+          if (rh && rh !== location.hostname.replace(/^www\./, "")) refHost = rh;
+        } catch (e) {}
+      }
+      var source = utmSource || refHost || "direct";
+      var sent = false;
+      function sendLanding() {
+        if (sent) return;
+        if (track("landing_source", { source: source, medium: utmMedium || (refHost ? "referral" : "direct") })) {
+          sent = true;
+          if (utmSource && window.history && history.replaceState) {
+            history.replaceState(null, "", location.pathname + location.hash);
+          }
+        }
+      }
+      window.addEventListener("load", function () {
+        sendLanding();
+        if (!sent) setTimeout(sendLanding, 800);
+      });
+
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (!href || href === "#") return;
+        if (/twitter\.com|x\.com/i.test(href)) {
+          track("social_click", { network: "twitter" });
+        } else if (/linkedin\.com/i.test(href)) {
+          track("social_click", { network: "linkedin" });
+        } else {
+          var label = a.getAttribute("data-project") || (a.textContent || "").trim().slice(0, 60);
+          track("project_click", { target: label, href: href });
+        }
+      });
+    })();
+  </script>
+</body>
 </html>
